@@ -414,7 +414,7 @@ main.main-blank {
   --btn-face-hi: #ff4d4d;
   --btn-face-lo: #b30000;
   position: fixed;
-  z-index: 3;
+  z-index: 8;
   width: var(--cursed-size);
   height: var(--cursed-size);
   padding: 0;
@@ -494,7 +494,7 @@ main.main-blank {
 
 @media (max-width: 640px) {
   .cursed-refresh {
-    z-index: 3;
+    z-index: 8;
   }
 }
 
