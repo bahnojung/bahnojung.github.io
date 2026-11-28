@@ -3,6 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script id="bahno-lcp-preload">
+      (function () {
+        var FIRST = /*LCP*/{"Where Colors Fall":{"sizes":"(max-width: 900px) 100vw, min(1254px, 89vw)","href":"collections/Where%20Colors%20Fall/display/001%20%282%29%20%2813%29-2400.jpg","avif":"collections/Where%20Colors%20Fall/display/001%20%282%29%20%2813%29-1200.avif 812w, collections/Where%20Colors%20Fall/display/001%20%282%29%20%2813%29-2400.avif 1625w"},"038 x sogumm - seoul trip":{"sizes":"(max-width: 900px) 100vw, min(1254px, 89vw)","href":"collections/038%20x%20sogumm%20-%20seoul%20trip/display/p01-2400.jpg","avif":"collections/038%20x%20sogumm%20-%20seoul%20trip/display/p01-1200.avif 1200w, collections/038%20x%20sogumm%20-%20seoul%20trip/display/p01-2400.avif 2400w"},"AMIS DU QUARTIER - SEOUL":{"sizes":"(max-width: 700px) 100vw, 900px","href":"collections/AMIS%20DU%20QUARTIER%20-%20SEOUL/display/13.Dreaming%20With%20Hanseo-2200.jpg","avif":"collections/AMIS%20DU%20QUARTIER%20-%20SEOUL/display/13.Dreaming%20With%20Hanseo-1200.avif 1200w, collections/AMIS%20DU%20QUARTIER%20-%20SEOUL/display/13.Dreaming%20With%20Hanseo-2200.avif 2200w"},"Along the Forest Path":{"sizes":"(max-width: 700px) 92vw, 450px","href":"collections/Along%20the%20Forest%20Path/display/00-2000.jpg","avif":"collections/Along%20the%20Forest%20Path/display/00-1200.avif 1147w, collections/Along%20the%20Forest%20Path/display/00-2000.avif 1911w"},"Colors of the Grow-rings":{"sizes":"(max-width: 700px) 92vw, 450px","href":"collections/Colors%20of%20the%20Grow-rings/display/01-2000.jpg","avif":"collections/Colors%20of%20the%20Grow-rings/display/01-1200.avif 971w, collections/Colors%20of%20the%20Grow-rings/display/01-2000.avif 1618w"},"Hanseo's Red adidas pants":{"sizes":"(max-width: 700px) 46vw, 270px","href":"collections/Hanseo%27s%20Red%20adidas%20pants/display/0-2200.jpg","avif":"collections/Hanseo%27s%20Red%20adidas%20pants/display/0-1200.avif 856w, collections/Hanseo%27s%20Red%20adidas%20pants/display/0-2200.avif 1570w"},"Mars":{"sizes":"(max-width: 900px) 100vw, min(1254px, 89vw)","href":"collections/Mars/display/1-2400.jpg","avif":"collections/Mars/display/1-1200.avif 1200w, collections/Mars/display/1-2400.avif 2400w"},"My Lens Mentor":{"sizes":"(max-width: 700px) 92vw, 450px","href":"collections/My%20Lens%20Mentor/display/1-2000.jpg","avif":"collections/My%20Lens%20Mentor/display/1-1200.avif 823w, collections/My%20Lens%20Mentor/display/1-2000.avif 1371w"},"Napping… Under the Tree, or Above":{"sizes":"(max-width: 700px) 100vw, 900px","href":"collections/Napping%E2%80%A6%20Under%20the%20Tree%2C%20or%20Above/display/02-2000.jpg","avif":"collections/Napping%E2%80%A6%20Under%20the%20Tree%2C%20or%20Above/display/02-1200.avif 1200w, collections/Napping%E2%80%A6%20Under%20the%20Tree%2C%20or%20Above/display/02-2000.avif 2000w"},"Seong-woo's Blue Vacation":{"sizes":"(max-width: 700px) 100vw, 900px","href":"collections/Seong-woo%27s%20Blue%20Vacation/display/1-2200.jpg","avif":"collections/Seong-woo%27s%20Blue%20Vacation/display/1-1200.avif 1200w, collections/Seong-woo%27s%20Blue%20Vacation/display/1-2200.avif 2200w"},"Sunflowers of Seoul":{"sizes":"(max-width: 700px) 92vw, 450px","href":"collections/Sunflowers%20of%20Seoul/display/1-2200.jpg","avif":"collections/Sunflowers%20of%20Seoul/display/1-1200.avif 787w, collections/Sunflowers%20of%20Seoul/display/1-2200.avif 1442w"},"home sweet home":{"sizes":"(max-width: 900px) 100vw, min(1254px, 89vw)","href":"collections/home%20sweet%20home/display/p001-2400.jpg","avif":"collections/home%20sweet%20home/display/p001-1200.avif 789w, collections/home%20sweet%20home/display/p001-2400.avif 1578w"},"warm warm day":{"sizes":"(max-width: 900px) 100vw, min(1254px, 89vw)","href":"collections/warm%20warm%20day/display/01-2400.jpg","avif":"collections/warm%20warm%20day/display/01-1200.avif 1200w, collections/warm%20warm%20day/display/01-2400.avif 2400w"}}/*LCP*/;
+        try {
+          var id = new URLSearchParams(location.search).get("collection");
+          var item = id && FIRST[id];
+          if (!item || !item.avif) return;
+          var link = document.createElement("link");
+          link.rel = "preload";
+          link.as = "image";
+          link.href = item.href;
+          link.setAttribute("imagesrcset", item.avif);
+          link.setAttribute("imagesizes", item.sizes);
+          link.type = "image/avif";
+          link.setAttribute("fetchpriority", "high");
+          document.head.appendChild(link);
+        } catch (e) {}
+      })();
+    </script>
     <title>Bahno Jung</title>
     <meta
       name="description"
@@ -28,7 +47,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
-    <link rel="stylesheet" href="style.css?v=20261114catalog24" />
+    <link rel="stylesheet" href="style.css?v=20261128display2" />
     <!-- Ieo-do: catalog grid (desktop + phone) -->
     <style id="leo-book-force">
       @media (max-width: 900px) {
@@ -378,6 +397,141 @@
         return window.location.origin + basePath + path + version;
       }
 
+      let displayManifest = {};
+      const photoState = new WeakMap();
+
+      function relOfItem(colId, item) {
+        if (!item || !item.src) return "";
+        const raw = String(item.src).replace(/^\/+/, "");
+        const prefix = "collections/" + colId + "/";
+        if (raw.startsWith(prefix)) return raw.slice(prefix.length);
+        if (raw.startsWith("collections/")) return raw.split("/").pop() || raw;
+        return raw;
+      }
+
+      function collectionFileUrl(colId, rel) {
+        // Match Python quote(safe=""): encodeURIComponent leaves !'()* raw.
+        const enc = (seg) =>
+          encodeURIComponent(seg).replace(/[!'()*]/g, (ch) =>
+            "%" + ch.charCodeAt(0).toString(16).toUpperCase()
+          );
+        const encoded = String(rel).split("/").map(enc).join("/");
+        return "collections/" + enc(colId) + "/" + encoded;
+      }
+
+      function photoSizes(layout, w, h, stackLarge) {
+        if (layout === "pair") {
+          return h >= w
+            ? "(max-width: 700px) 46vw, 270px"
+            : "(max-width: 700px) 100vw, 560px";
+        }
+        if (layout === "grid") return "(max-width: 900px) 100vw, 46vw";
+        if (layout === "book") return "(max-width: 900px) 70vw, 42vw";
+        if (stackLarge) return "(max-width: 900px) 100vw, min(1254px, 89vw)";
+        if (h >= w) return "(max-width: 700px) 92vw, 450px";
+        return "(max-width: 700px) 100vw, 900px";
+      }
+
+      function srcsetOf(colId, variants, kind) {
+        return variants
+          .map((variant) => collectionFileUrl(colId, variant[kind]) + " " + variant.w + "w")
+          .join(", ");
+      }
+
+      function preparePhoto(colId, item, layout, stackLarge) {
+        const picture = document.createElement("picture");
+        const img = document.createElement("img");
+        img.alt = item.alt || "";
+        img.decoding = "async";
+        const rel = relOfItem(colId, item);
+        const meta = displayManifest[rel];
+        const variants = meta && Array.isArray(meta.variants) ? meta.variants : [];
+        if (meta && meta.w && meta.h) {
+          img.width = meta.w;
+          img.height = meta.h;
+          img.style.aspectRatio = meta.w + " / " + meta.h;
+        }
+        const sizes =
+          meta && meta.w && meta.h ? photoSizes(layout, meta.w, meta.h, stackLarge) : "";
+        const fallback = variants.length
+          ? collectionFileUrl(colId, variants[variants.length - 1].jpg)
+          : imageUrlForItem(colId, item);
+        photoState.set(img, {
+          armed: false,
+          sizes,
+          avif: variants.length ? srcsetOf(colId, variants, "avif") : "",
+          jpg: variants.length ? srcsetOf(colId, variants, "jpg") : "",
+          fallback,
+        });
+        picture.appendChild(img);
+        return { picture, img };
+      }
+
+      function armPhoto(img, priority) {
+        const state = photoState.get(img);
+        if (!img || !state || state.armed) return;
+        state.armed = true;
+        const picture = img.parentElement;
+        if (state.avif && picture && picture.tagName === "PICTURE") {
+          const source = document.createElement("source");
+          source.type = "image/avif";
+          source.srcset = state.avif;
+          if (state.sizes) source.sizes = state.sizes;
+          picture.insertBefore(source, img);
+        }
+        if (state.jpg) {
+          img.srcset = state.jpg;
+          if (state.sizes) img.sizes = state.sizes;
+        }
+        img.src = state.fallback;
+        img.loading = "eager";
+        if (priority === "high") img.fetchPriority = "high";
+      }
+
+      function watchPhotoLookahead(imgs) {
+        const list = imgs.filter(Boolean);
+        if (!list.length) return;
+        let frontier = -1;
+        let idleQueued = false;
+        const armIndex = (i) => {
+          if (i < 0 || i >= list.length) return;
+          armPhoto(list[i], i === 0 ? "high" : "");
+          if (i > frontier) frontier = i;
+        };
+        // One idle batch of 2 past whatever the 1.8-screen margin already armed.
+        // Scrolling keeps filling that margin; it does not chain another batch.
+        const scheduleIdle = () => {
+          if (idleQueued) return;
+          idleQueued = true;
+          const run = () => {
+            let n = 0;
+            for (let i = frontier + 1; i < list.length && n < 2; i += 1) {
+              armIndex(i);
+              io.unobserve(list[i]);
+              n += 1;
+            }
+          };
+          if (window.requestIdleCallback) requestIdleCallback(run, { timeout: 1200 });
+          else setTimeout(run, 400);
+        };
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const index = list.indexOf(entry.target);
+              armIndex(index);
+              io.unobserve(entry.target);
+            });
+          },
+          { root: null, rootMargin: "40% 0px 180% 0px", threshold: 0 }
+        );
+        armIndex(0);
+        list.forEach((img, i) => {
+          if (i !== 0) io.observe(img);
+        });
+        scheduleIdle();
+      }
+
       function appendTextWithLinks(el, text) {
         const urlRe = /(https?:\/\/[^\s]+)/g;
         let lastIndex = 0;
@@ -528,8 +682,9 @@
 
         const spreads = await loadBookSpreads(colId);
         const flat = [];
-        const maxPages = 90;
-        const cacheVer = "20261116final";
+        const maxPages = spreads && spreads.length ? spreads.length : 90;
+        const cacheVer = "20261128grade";
+        const catalogImgs = [];
 
         const clamp01 = (n, fallback) => {
           const v = Number(n);
@@ -569,13 +724,19 @@
           fig.className = "catalog-spread gallery-item";
           fig.style.cursor = "zoom-in";
           const img = document.createElement("img");
-          img.src = `${thumb}?v=${cacheVer}`;
           img.alt = `spread ${i}`;
           img.decoding = "async";
-          img.loading = i <= 9 ? "eager" : "lazy";
-          if (i <= 3) img.fetchPriority = "high";
           img.draggable = false;
+          img.style.aspectRatio = "900 / 507";
+          photoState.set(img, {
+            armed: false,
+            sizes: "",
+            avif: "",
+            jpg: "",
+            fallback: `${thumb}?v=${cacheVer}`,
+          });
           fig.appendChild(img);
+          catalogImgs.push(img);
 
           const regions = photos.map((im, pi) => {
             const half = String(im.half || "").toUpperCase();
@@ -760,6 +921,7 @@
           galleryEl.appendChild(fig);
         }
 
+        watchPhotoLookahead(catalogImgs);
         imageList = flat;
 
         // warm warm day 포맷: 컬러 타이틀 + 소개 박스 (그리드 위)
@@ -889,14 +1051,9 @@
               srcIndex.set(slot.src, idx);
             }
 
-            const img = document.createElement("img");
-            img.src = imageUrlForItem(colId, item);
-            img.alt = item.alt || "";
-            img.decoding = "async";
-            img.loading = flat.length <= 4 ? "eager" : "lazy";
-            if (flat.length <= 2) img.fetchPriority = "high";
+            const { picture, img } = preparePhoto(colId, item, "book", false);
             img.addEventListener("click", () => openLightbox(idx));
-            figure.appendChild(img);
+            figure.appendChild(picture);
             stage.appendChild(figure);
           });
 
@@ -905,31 +1062,7 @@
         });
 
         imageList = flat;
-
-        // 인접 스프레드 이미지 미리 로드 (스크롤 스냅 시 빈 화면 방지)
-        const spreadsEls = Array.from(galleryEl.querySelectorAll(".book-spread"));
-        const warmSpread = (el) => {
-          if (!el) return;
-          el.querySelectorAll("img").forEach((img) => {
-            if (img.loading === "lazy") img.loading = "eager";
-          });
-        };
-        const io = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (!entry.isIntersecting) return;
-              const idx = spreadsEls.indexOf(entry.target);
-              warmSpread(spreadsEls[idx - 1]);
-              warmSpread(entry.target);
-              warmSpread(spreadsEls[idx + 1]);
-              warmSpread(spreadsEls[idx + 2]);
-            });
-          },
-          { root: null, rootMargin: "120% 0px", threshold: 0.01 }
-        );
-        spreadsEls.forEach((el) => io.observe(el));
-        warmSpread(spreadsEls[0]);
-        warmSpread(spreadsEls[1]);
+        watchPhotoLookahead(Array.from(galleryEl.querySelectorAll(".book-photo img")));
 
         updateBackToMainVisibility();
       }
@@ -952,8 +1085,13 @@
         try {
           // 컬렉션 폴더의 images.json 경로 (# 등 특수문자 인코딩)
           const jsonPath = `collections/${encodeURIComponent(collectionId)}/images.json`;
+          const manifestPath = `collections/${encodeURIComponent(collectionId)}/display/manifest.json`;
           console.log("컬렉션 ID:", collectionId, "JSON 경로:", jsonPath);
-          const res = await fetch(jsonPath, { cache: "no-store" });
+          const [res, manifestRes] = await Promise.all([
+            fetch(jsonPath, { cache: "no-store" }),
+            fetch(manifestPath).catch(() => null),
+          ]);
+          displayManifest = manifestRes && manifestRes.ok ? await manifestRes.json() : {};
           if (!res.ok) {
             console.error(`${jsonPath} 로드 실패:`, res.status);
             return;
@@ -1065,6 +1203,7 @@
 
           if (about && !introAfterFirst) appendCollectionIntro(about);
 
+          let stackLarge = false;
           const pairLayout = about && String(about.layout).toLowerCase() === "pair";
           const pathLayout =
             (about && String(about.layout).toLowerCase() === "path") ||
@@ -1094,7 +1233,7 @@
           }
           if (stackLayout && !gridLayout && !leoMobileList) {
             galleryEl.classList.add("gallery-layout-stack");
-            const stackLarge =
+            stackLarge =
               collectionId === "Mars" ||
               (about && String(about.stackSize).toLowerCase() === "large");
             if (stackLarge) galleryEl.classList.add("gallery-layout-stack-large");
@@ -1393,6 +1532,7 @@
           }
 
           let pathPhotoIndex = 0;
+          const photoLayout = pairLayout ? "pair" : gridLayout ? "grid" : "stack";
           imageList.forEach((item, index) => {
             const figure = document.createElement("figure");
             figure.className = "gallery-item";
@@ -1403,19 +1543,12 @@
               if (forceSoloRightIds.has(id)) figure.classList.add("solo-right");
             }
 
-            const img = document.createElement("img");
-            img.src = imageUrlForItem(collectionId, item);
-            img.alt = item.alt || "";
-            img.decoding = "async";
-            // 모바일에서 전체 eager는 메모리로 일부 이미지가 비는 경우가 있어
-            // 앞쪽만 eager, 나머지는 lazy (grid 순서/order는 DOM으로 고정)
-            const eagerCount = gridLayout ? 8 : 15;
-            img.loading =
-              (gridLayout && index < eagerCount) ||
-              ((pairLayout || pathLayout) && Number(id) <= eagerCount)
-                ? "eager"
-                : "lazy";
-            if (index < 2) img.fetchPriority = "high";
+            const { picture, img } = preparePhoto(
+              collectionId,
+              item,
+              photoLayout,
+              stackLarge
+            );
             if (gridLayout) {
               figure.style.order = String(index);
             }
@@ -1429,12 +1562,11 @@
                 scheduleForestPathRedraw();
                 return;
               }
-              if (!img.naturalWidth || !img.naturalHeight) return;
-              figure.style.setProperty(
-                "--aspect",
-                String(img.naturalWidth / img.naturalHeight)
-              );
-              let isLandscape = img.naturalWidth > img.naturalHeight;
+              const w = img.naturalWidth || Number(img.getAttribute("width")) || 0;
+              const h = img.naturalHeight || Number(img.getAttribute("height")) || 0;
+              if (!w || !h) return;
+              figure.style.setProperty("--aspect", String(w / h));
+              let isLandscape = w > h;
               if (forceLandscapeIds.has(id)) isLandscape = true;
               if (forcePortraitIds.has(id)) isLandscape = false;
               figure.classList.toggle("landscape", isLandscape);
@@ -1447,7 +1579,7 @@
               scheduleForestPathRedraw();
             };
             img.addEventListener("load", applyOrientation);
-            if (img.complete) applyOrientation();
+            applyOrientation();
 
             img.addEventListener("click", () => {
               openLightbox(index);
@@ -1460,12 +1592,12 @@
               mount.className = "slide-mount-frame";
               const windowEl = document.createElement("div");
               windowEl.className = "slide-mount-window";
-              windowEl.appendChild(img);
+              windowEl.appendChild(picture);
               mount.appendChild(windowEl);
               shadow.appendChild(mount);
               figure.appendChild(shadow);
             } else {
-              figure.appendChild(img);
+              figure.appendChild(picture);
             }
 
             if (pathLayout) {
@@ -1504,11 +1636,14 @@
                 const rowGap = 8;
                 const meta = rows.map((row) => {
                   const imgs = Array.from(row.querySelectorAll("img"));
-                  const aspects = imgs.map((img) =>
-                    img.naturalWidth && img.naturalHeight
-                      ? img.naturalWidth / img.naturalHeight
-                      : 0
-                  );
+                  const aspects = imgs.map((img) => {
+                    if (img.naturalWidth && img.naturalHeight) {
+                      return img.naturalWidth / img.naturalHeight;
+                    }
+                    const w = Number(img.getAttribute("width"));
+                    const h = Number(img.getAttribute("height"));
+                    return w > 0 && h > 0 ? w / h : 0;
+                  });
                   return { imgs, aspects };
                 });
                 if (meta.some((row) => row.aspects.some((aspect) => !aspect))) return;
@@ -1596,6 +1731,8 @@
             setTimeout(scheduleForestPathRedraw, 400);
             setTimeout(scheduleForestPathRedraw, 1200);
           }
+
+          watchPhotoLookahead(Array.from(galleryEl.querySelectorAll(".gallery-item img")));
         } catch (error) {
           console.error("갤러리 로드 중 오류:", error);
         }
