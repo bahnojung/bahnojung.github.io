@@ -681,13 +681,13 @@
     "layout": "single",
     "images": [
       {
-        "num": 158,
-        "src": "collections/Ieo-do/158.jpg",
-        "l": 0.092,
-        "t": 0.066,
-        "w": 0.296,
-        "h": 0.868,
-        "half": "L"
+        "num": 50,
+        "src": "collections/Ieo-do/50.jpg",
+        "l": 0.54066,
+        "t": 0.02912,
+        "w": 0.43041,
+        "h": 0.94176,
+        "half": "R"
       }
     ]
   },
@@ -697,13 +697,13 @@
     "layout": "single",
     "images": [
       {
-        "num": 50,
-        "src": "collections/Ieo-do/50.jpg",
-        "l": 0.54066,
-        "t": 0.02912,
-        "w": 0.43041,
-        "h": 0.94176,
-        "half": "R"
+        "num": 158,
+        "src": "collections/Ieo-do/158.jpg",
+        "l": 0.092,
+        "t": 0.066,
+        "w": 0.296,
+        "h": 0.868,
+        "half": "L"
       }
     ]
   },
