@@ -385,7 +385,12 @@
           window.matchMedia("(max-width: 1024px)").matches;
         const fileRel = phoneSized ? "phone/" + encodedRel : encodedRel;
         const path = "collections/" + encodeURIComponent(colId) + "/" + fileRel;
-        const version = colId === "Where Colors Fall" ? "?v=20261202fall" : "";
+        const version =
+          colId === "Where Colors Fall"
+            ? "?v=20261202fall"
+            : colId === "Hanseo's Red adidas pants"
+              ? "?v=20261208hanseo"
+              : "";
         return window.location.origin + basePath + path + version;
       }
 
@@ -409,7 +414,13 @@
           );
         const encoded = String(rel).split("/").map(enc).join("/");
         const url = "collections/" + enc(colId) + "/" + encoded;
-        return colId === "Where Colors Fall" ? url + "?v=20261202fall" : url;
+        const version =
+          colId === "Where Colors Fall"
+            ? "?v=20261202fall"
+            : colId === "Hanseo's Red adidas pants"
+              ? "?v=20261208hanseo"
+              : "";
+        return url + version;
       }
 
       function photoSizes(layout, w, h, stackLarge) {
