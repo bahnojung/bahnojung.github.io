@@ -894,11 +894,17 @@ body.photo-wall-open .music-toggle {
   min-width: 0;
 }
 
+.gallery.gallery-layout-stack .gallery-row {
+  display: grid !important;
+  grid-template-columns: repeat(var(--spread-cols, 2), minmax(0, 1fr));
+  width: 100%;
+}
+
 .gallery.gallery-layout-stack.gallery-layout-stack-large .gallery-row > .gallery-item {
   flex: 1 1 0 !important;
   min-width: 0 !important;
-  width: 0 !important;
-  max-width: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
   max-height: none !important;
 }
 

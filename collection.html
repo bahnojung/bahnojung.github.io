@@ -47,7 +47,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
-    <link rel="stylesheet" href="style.css?v=20261208fuji3" />
+    <link rel="stylesheet" href="style.css?v=20261208fuji4" />
     <!-- Ieo-do: catalog grid (desktop + phone) -->
     <style id="leo-book-force">
       @media (max-width: 900px) {
@@ -1249,7 +1249,8 @@
                 ".gallery.gallery-layout-stack .gallery-item img{width:100%!important;height:auto!important;display:block;object-fit:contain!important}" +
                 ".gallery.gallery-layout-stack .gallery-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.35rem;width:100%;max-width:100%;box-sizing:border-box}" +
                 ".gallery.gallery-layout-stack .gallery-screen.is-page{scroll-margin-top:calc(var(--logo-block-height, 100px) + 1rem)}" +
-                ".gallery.gallery-layout-stack .gallery-row{display:flex;align-items:flex-start;justify-content:center;gap:0.4rem;width:100%}";
+                ".gallery.gallery-layout-stack .gallery-row{display:grid!important;grid-template-columns:repeat(var(--spread-cols,2),minmax(0,1fr))!important;align-items:start;justify-content:stretch;gap:0.4rem;width:100%!important;max-width:100%!important;min-width:0!important}" +
+                ".gallery.gallery-layout-stack .gallery-row>.gallery-item{width:100%!important;max-width:100%!important;min-width:0!important;flex:1 1 0!important}";
               document.head.appendChild(style);
             }
           }
@@ -1652,8 +1653,12 @@
               const pad = mainStyle
                 ? parseFloat(mainStyle.paddingLeft) + parseFloat(mainStyle.paddingRight)
                 : 0;
+              const visibleW = window.visualViewport
+                ? window.visualViewport.width
+                : window.innerWidth;
               const availW = Math.min(
-                galleryEl.clientWidth || docW,
+                galleryEl.clientWidth || visibleW,
+                Math.max(0, visibleW - pad),
                 Math.max(0, docW - pad)
               );
               if (!availW) return;
@@ -1690,18 +1695,31 @@
                 });
                 natural.forEach((row) => {
                   const height = row.h;
-                  row.imgs.forEach((img, index) => {
+                  const rowEl = row.imgs[0] && row.imgs[0].closest(".gallery-row");
+                  if (rowEl) {
+                    const cols = row.imgs.length;
+                    rowEl.style.setProperty("--spread-cols", String(cols));
+                    rowEl.style.setProperty("display", "grid", "important");
+                    rowEl.style.setProperty(
+                      "grid-template-columns",
+                      "repeat(" + cols + ", minmax(0, 1fr))",
+                      "important"
+                    );
+                    rowEl.style.setProperty("width", "100%", "important");
+                    rowEl.style.setProperty("max-width", "100%", "important");
+                  }
+                  row.imgs.forEach((img) => {
                     const figure = img.closest(".gallery-item");
-                    const width = height * row.aspects[index];
-                    figure.style.setProperty("width", width + "px", "important");
+                    figure.style.setProperty("width", "100%", "important");
+                    figure.style.setProperty("max-width", "100%", "important");
+                    figure.style.setProperty("min-width", "0", "important");
                     figure.style.setProperty("height", height + "px", "important");
-                    figure.style.setProperty("max-width", "none", "important");
-                    figure.style.setProperty("max-height", "none", "important");
-                    figure.style.setProperty("flex", "0 0 auto", "important");
+                    figure.style.setProperty("flex", "1 1 0", "important");
                     img.style.setProperty("width", "100%", "important");
                     img.style.setProperty("height", "100%", "important");
-                    img.style.setProperty("max-width", "none", "important");
-                    img.style.setProperty("max-height", "none", "important");
+                    img.style.setProperty("max-width", "100%", "important");
+                    img.style.setProperty("max-height", "100%", "important");
+                    img.style.setProperty("object-fit", "contain", "important");
                   });
                 });
               });
@@ -1720,6 +1738,7 @@
               rows.forEach((row) => {
                 const wrap = document.createElement("div");
                 wrap.className = "gallery-row";
+                wrap.style.setProperty("--spread-cols", String(row.length));
                 row.forEach((id) => {
                   const fig = byId.get(String(id));
                   if (fig) wrap.appendChild(fig);
@@ -1874,7 +1893,7 @@
           return;
         }
         try {
-          const res = await fetch("collections.json?v=20261114c7", { cache: "no-store" });
+          const res = await fetch("collections.json?v=20261208c", { cache: "no-store" });
           if (!res.ok) return;
           const collections = await res.json();
           const c =
