@@ -857,6 +857,45 @@ body.photo-wall-open .music-toggle {
   }
 }
 
+/* 컬렉션 중간 장 제목: 글자마다 다른 색 (컬렉션 제목과 같은 바우하우스) */
+.gallery-chapter {
+  flex: 0 0 auto;
+  width: 100%;
+  margin: 2.75rem 0 1.75rem;
+  text-align: center;
+  font-family: var(--font-bauhaus);
+}
+
+.gallery-chapter-kicker {
+  margin: 0;
+  font-size: clamp(0.95rem, 2.2vw, 1.35rem);
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+}
+
+.gallery-chapter-title {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-bauhaus);
+  font-size: clamp(2.6rem, 9vw, 5.75rem);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 0.95;
+}
+
+/* 한 칸에 나란히 둔 사진: 각 칸이 가로 100%를 먹지 않게 */
+.gallery.gallery-layout-stack .gallery-row {
+  min-inline-size: 0;
+}
+
+.gallery.gallery-layout-stack.gallery-layout-stack-large .gallery-row > .gallery-item {
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+}
+
 /* 한 팔레트 (about.layout = grid)
    기본/휴대폰: 1열 (사진 크게)
    맥북/데스크톱(901px+): 2열 */
@@ -1323,6 +1362,25 @@ body.collection-book-page .collection-about:not(.book-intro-about) {
   display: block !important;
   align-items: unset;
   justify-content: unset;
+}
+
+.gallery-item picture {
+  display: block;
+  width: 100%;
+}
+
+.gallery.gallery-layout-stack.gallery-layout-stack-large .gallery-item picture {
+  display: flex;
+  justify-content: center;
+}
+
+.gallery.gallery-layout-book .book-photo picture {
+  width: 100%;
+  height: 100%;
+}
+
+.gallery-item img:not([src]) {
+  color: transparent;
 }
 
 .gallery.gallery-layout-book .book-photo img {

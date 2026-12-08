@@ -1110,6 +1110,14 @@
           const forceSoloRightIds = new Set(
             (about && Array.isArray(about.forceSoloRight) ? about.forceSoloRight : []).map(String)
           );
+          const chapterAfter = new Map();
+          if (about && Array.isArray(about.chapters)) {
+            for (const chapter of about.chapters) {
+              if (chapter && chapter.after && chapter.text) {
+                chapterAfter.set(String(chapter.after), chapter);
+              }
+            }
+          }
           const customOrder = about && Array.isArray(about.order) ? about.order.map(String) : null;
           const orderIndex = customOrder
             ? new Map(customOrder.map((id, i) => [id, i]))
@@ -1601,6 +1609,25 @@
 
             galleryEl.appendChild(figure);
 
+            const chapter = chapterAfter.get(id);
+            if (chapter) {
+              const block = document.createElement("div");
+              block.className = "gallery-chapter";
+              if (chapter.kicker) {
+                const kicker = document.createElement("p");
+                kicker.className = "gallery-chapter-kicker";
+                kicker.textContent = String(chapter.kicker);
+                colorizeLetters(kicker);
+                block.appendChild(kicker);
+              }
+              const heading = document.createElement("h3");
+              heading.className = "gallery-chapter-title";
+              heading.textContent = String(chapter.text);
+              colorizeLetters(heading);
+              block.appendChild(heading);
+              galleryEl.appendChild(block);
+            }
+
             if (introAfterFirst && index === 0) {
               appendCollectionIntro(about);
               const aboutEl = document.getElementById("collection-about");
@@ -1693,11 +1720,28 @@
               galleryEl.appendChild(holder);
             });
             galleryEl.querySelectorAll(".gallery-screen img").forEach((img) => {
-              if (img.complete) fitScreens();
+              if (img.complete && img.naturalWidth) fitScreens();
               else img.addEventListener("load", fitScreens);
             });
             window.addEventListener("resize", fitScreens);
             fitScreens();
+            chapterAfter.forEach((chapter, afterId) => {
+              const fig = galleryEl.querySelector(
+                `.gallery-item[data-photo-id="${CSS.escape(String(afterId))}"]`
+              );
+              const block = galleryEl.querySelector(".gallery-chapter");
+              if (!fig || !block) return;
+              const anchor = fig.closest(".gallery-screen") || fig;
+              anchor.after(block);
+            });
+            if (introAfterFirst) {
+              const aboutEl = document.getElementById("collection-about");
+              const firstFig = galleryEl.querySelector(".gallery-item");
+              if (aboutEl && firstFig) {
+                const anchor = firstFig.closest(".gallery-screen") || firstFig;
+                anchor.after(aboutEl);
+              }
+            }
           }
 
           updatePairSolos();
