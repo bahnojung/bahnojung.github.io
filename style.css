@@ -888,12 +888,25 @@ body.photo-wall-open .music-toggle {
   min-inline-size: 0;
 }
 
-.gallery.gallery-layout-stack.gallery-layout-stack-large .gallery-row > .gallery-item {
-  flex: 1 1 0;
+.gallery.gallery-layout-stack .gallery-screen,
+.gallery.gallery-layout-stack .gallery-row {
+  max-width: 100%;
   min-width: 0;
-  width: auto !important;
+}
+
+.gallery.gallery-layout-stack.gallery-layout-stack-large .gallery-row > .gallery-item {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  width: 0 !important;
   max-width: none !important;
   max-height: none !important;
+}
+
+.gallery.gallery-layout-stack.gallery-layout-stack-large .gallery-row > .gallery-item img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
 }
 
 /* 한 팔레트 (about.layout = grid)

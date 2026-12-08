@@ -47,7 +47,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
-    <link rel="stylesheet" href="style.css?v=20261128display2" />
+    <link rel="stylesheet" href="style.css?v=20261208fuji3" />
     <!-- Ieo-do: catalog grid (desktop + phone) -->
     <style id="leo-book-force">
       @media (max-width: 900px) {
@@ -1646,7 +1646,16 @@
               byId.set(el.dataset.photoId, el);
             });
             const fitScreens = () => {
-              const availW = galleryEl.clientWidth;
+              const docW = document.documentElement.clientWidth;
+              const main = galleryEl.closest("main");
+              const mainStyle = main ? getComputedStyle(main) : null;
+              const pad = mainStyle
+                ? parseFloat(mainStyle.paddingLeft) + parseFloat(mainStyle.paddingRight)
+                : 0;
+              const availW = Math.min(
+                galleryEl.clientWidth || docW,
+                Math.max(0, docW - pad)
+              );
               if (!availW) return;
               const fitCap = Math.max(280, window.innerHeight - 80);
               galleryEl.style.setProperty("--stack-view-h", fitCap + "px");
