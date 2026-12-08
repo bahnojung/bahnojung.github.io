@@ -609,7 +609,7 @@
 
       async function loadCollectionAbout(colId) {
         try {
-          const aboutPath = `collections/${encodeURIComponent(colId)}/about.json`;
+          const aboutPath = `collections/${encodeURIComponent(colId)}/about.json?v=20261208copy`;
           const res = await fetch(aboutPath, { cache: "no-store" });
           if (!res.ok) return null;
           return await res.json();
@@ -1893,7 +1893,7 @@
           return;
         }
         try {
-          const res = await fetch("collections.json?v=20261208c", { cache: "no-store" });
+          const res = await fetch("collections.json?v=20261208d", { cache: "no-store" });
           if (!res.ok) return;
           const collections = await res.json();
           const c =
