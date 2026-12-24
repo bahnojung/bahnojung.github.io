@@ -177,7 +177,7 @@
         }
 
         try {
-          const res = await fetch("collections.json?v=20261208e", { cache: "no-store" });
+          const res = await fetch("collections.json?v=20261224hide", { cache: "no-store" });
           if (!res.ok) return;
           const collections = await res.json();
           if (!Array.isArray(collections)) return;
@@ -191,11 +191,8 @@
             return id.startsWith("_") ? id.slice(1) : id;
           }
           const opened = getHomeOpened();
-          const darkHome = document.documentElement.classList.contains("home-theme-dark");
           collections.forEach((collection, index) => {
             if (collection && collection.hidden) return;
-            const onDarkScreen = collection && collection.screen === "dark";
-            if (darkHome !== onDarkScreen) return;
             const link = document.createElement("a");
             const label = displayName(collection);
             link.href =
