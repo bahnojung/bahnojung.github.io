@@ -47,7 +47,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
-    <link rel="stylesheet" href="style.css?v=20261208fuji4" />
+    <link rel="stylesheet" href="style.css?v=20261226amis" />
     <!-- Ieo-do: catalog grid (desktop + phone) -->
     <style id="leo-book-force">
       @media (max-width: 900px) {
@@ -620,7 +620,7 @@
 
       async function loadCollectionAbout(colId) {
         try {
-          const aboutPath = `collections/${encodeURIComponent(colId)}/about.json?v=20261224seom`;
+          const aboutPath = `collections/${encodeURIComponent(colId)}/about.json?v=20261224ieodo`;
           const res = await fetch(aboutPath, { cache: "no-store" });
           if (!res.ok) return null;
           return await res.json();
@@ -932,7 +932,7 @@
         document.querySelectorAll(".catalog-meta").forEach((el) => el.remove());
         const titleEl = document.getElementById("collection-title");
         if (titleEl) {
-          titleEl.textContent = "Seom";
+          titleEl.textContent = "ieo-do";
           titleEl.hidden = false;
           titleEl.style.display = "";
           colorizeLetters(titleEl);
@@ -991,7 +991,7 @@
           if (spread.kind === "cover") {
             const title = document.createElement("p");
             title.className = "book-cover-title";
-            title.textContent = "SEOM";
+            title.textContent = "IEO - DO";
             // 가로 유지 + 오른쪽 여백
             title.style.writingMode = "horizontal-tb";
             title.style.textOrientation = "mixed";
@@ -1014,7 +1014,7 @@
             copy.className = "book-intro-copy";
             const kicker = document.createElement("p");
             kicker.className = "book-intro-kicker";
-            kicker.textContent = "SEOM";
+            kicker.textContent = "IEODO";
             copy.appendChild(kicker);
             const paras = Array.isArray(about.paragraphs)
               ? about.paragraphs.filter(Boolean)
@@ -1031,7 +1031,7 @@
           if (spread.kind === "back") {
             const mark = document.createElement("p");
             mark.className = "book-back-mark";
-            mark.textContent = "SEOM";
+            mark.textContent = "IEO - DO";
             stage.appendChild(mark);
           }
 
@@ -1897,8 +1897,9 @@
       async function setCollectionTitle() {
         const titleEl = document.getElementById("collection-title");
         if (!titleEl) return;
+        // Ieo-do catalog: 소문자 ieo-do (대문자 I가 l처럼 보이는 문제 방지)
         if (collectionId === "Ieo-do") {
-          titleEl.textContent = "Seom";
+          titleEl.textContent = "ieo-do";
           colorizeLetters(titleEl);
           return;
         }
